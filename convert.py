@@ -1,4 +1,4 @@
-"""Gör webbversioner av bilder och filmer i work/ och lägger dem i assets/media/.
+"""Gör webbversioner av bilder och filmer i work/ och lägger dem i docs/assets/media/.
 Kör via convert-media.bat. Rör aldrig HTML-sidorna eller originalen."""
 import io, re, subprocess, sys, tempfile, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +8,8 @@ import imageio_ffmpeg
 from PIL import Image, ImageCms, ImageOps
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "assets" / "media"
+SITE = ROOT / "docs"
+OUT = SITE / "assets" / "media"
 IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 VIDEOS = {".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"}
 Image.MAX_IMAGE_PIXELS = None
@@ -75,7 +76,7 @@ def convert(src, folder):
     """Returnerar HTML att klistra in, eller None om filen redan är klar."""
     stem = slugify(src.stem)
     dest = folder / stem
-    path = f"../{folder.relative_to(ROOT).as_posix()}/{stem}"
+    path = f"../{folder.relative_to(SITE).as_posix()}/{stem}"
     film = src.suffix.lower() in VIDEOS
     if fresh(src, *(folder / (stem + s) for s in ([".webp", "-large.webp"] + ([".mp4", "-preview.mp4"] if film else [])))):
         return None
@@ -109,7 +110,7 @@ def main():
         if html:
             new += 1
             if page:
-                print(f"\n{name} - klistra in i case/{page}.html, inuti <div class=\"gallery\">:\n{html}")
+                print(f"\n{name} - klistra in i docs/case/{page}.html, inuti <div class=\"gallery\">:\n{html}")
     print(f"\nKlart. {new} nya eller ändrade filer, {len(jobs) - new} oförändrade." if not failed else "\nNågra filer misslyckades, se ovan.")
     return 1 if failed else 0
 

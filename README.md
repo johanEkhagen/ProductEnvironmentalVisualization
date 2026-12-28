@@ -1,14 +1,14 @@
 # Johan Billing – portfolio
 
-Statisk sida utan ramverk. Redigera en HTML-fil, spara och ladda om sidan.
+Statisk sida utan ramverk. Webbplatsen ligger i `docs/`, som publiceras med GitHub Pages. Övriga filer är verktyg. Redigera en HTML-fil, spara och ladda om sidan.
 
 | Fil | Innehåll |
 | --- | --- |
-| `index.html` | Startsidan med miniatyrbilder och kontakt |
-| `case/<projekt>.html` | En sida per projekt: text, bilder och filmer |
-| `js/layout.js` | Allt som är lika på alla sidor: meny, sidfot, lightbox, ordning för "Next project" |
-| `css/style.css` | Utseendet på alla sidor |
-| `js/main.js` | Animationer, filter, galleri och lightbox |
+| `docs/index.html` | Startsidan med miniatyrbilder och kontakt |
+| `docs/case/<projekt>.html` | En sida per projekt: text, bilder och filmer |
+| `docs/js/layout.js` | Allt som är lika på alla sidor: meny, sidfot, lightbox, ordning för "Next project" |
+| `docs/css/style.css` | Utseendet på alla sidor |
+| `docs/js/main.js` | Animationer, filter, galleri och lightbox |
 
 ## Text
 
@@ -26,13 +26,17 @@ YouTube spelar inte filmer på sidor som öppnas direkt från disk (fel 153). Du
 
 ## Nya bilder och filmer
 
-1. Lägg originalet i `work/<projekt>/`.
+1. Lägg originalet i `work/<projekt>/`. Mappen finns bara lokalt och följer inte med till git.
 2. Dubbelklicka på `convert-media.bat`. Den gör lagom stora webbversioner och skriver ut HTML-koden att klistra in.
 
 Första gången installeras två verktyg i `.venv` (kräver Python och internet).
 
 ## Nytt projekt
 
-1. Kopiera en fil i `case/` och byt innehåll.
-2. Kopiera ett kort (`<a class="card">`) i `index.html`. Kategorierna i kortet styr filterknapparna.
-3. Lägg till projektet i listan överst i `js/layout.js`.
+1. Kopiera en fil i `docs/case/` och byt innehåll.
+2. Kopiera ett kort (`<a class="card">`) i `docs/index.html`. Kategorierna i kortet styr filterknapparna.
+3. Lägg till projektet i listan överst i `docs/js/layout.js`.
+
+## Publicera
+
+Pusha till `main`. Första gången: välj **Settings > Pages > Deploy from a branch**, grenen `main` och mappen `/docs` på GitHub.

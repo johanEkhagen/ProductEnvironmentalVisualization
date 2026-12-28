@@ -19,7 +19,7 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False
 
 
-handler = partial(Handler, directory=str(Path(__file__).resolve().parent))
+handler = partial(Handler, directory=str(Path(__file__).resolve().parent / "docs"))
 try:
     server = Server(("127.0.0.1", 8000), handler)
 except OSError:  # porten är upptagen, ta en ledig
