@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Johan Billing - 3D Artist and 3D Technical Developer</title>
+<meta name="description" content="Selected work by Johan Billing: product visualization, 3D animation, motion graphics, CAD to 3D, rigging and technical 3D.">
+<meta property="og:title" content="Johan Billing - 3D Artist and 3D Technical Developer">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14L16 30 4 23V9z' fill='%232347e8'/%3E%3Cpath d='M4 9l12 7 12-7M16 16v14' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script src="js/layout.js"></script>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Johan Billing</h1>
+      <p class="role">3D Artist | 3D&nbsp;Technical&nbsp;Developer</p>
+      <a class="btn" href="#work">Selected work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="portrait"><img src="assets/media/johan.webp" width="1600" height="1200" alt="Johan Billing at his desk with 3D software on the screens" fetchpriority="high"></div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2 class="reveal">Selected work</h2>
+      <div class="filters reveal" role="group" aria-label="Filter by category"></div>
+      <!-- De fem första visas direkt, resten bakom "Show all work". Flytta korten för att ändra ordning. -->
+      <div class="grid" id="grid">
+        <a class="card" href="case/fagerhult.html">
+          <div class="thumb"><img src="assets/media/fagerhult/pondero-miljobild-16x9-01-1.webp" width="1600" height="900" alt="" loading="lazy"></div>
+          <h3>Fagerhult</h3>
+          <p>Product Visualization, CAD to 3D</p>
+        </a>
+        <a class="card" href="case/easylaser.html">
+          <div class="thumb"><img src="assets/media/easylaser/film.webp" width="1280" height="720" alt="" loading="lazy"></div>
+          <h3>EasyLaser</h3>
+          <p>Product Visualization, 3D animation, Motion Graphics, Rigging &amp; Technical 3D</p>
+        </a>
+        <a class="card" href="case/wexiodisk.html">
+          <div class="thumb"><img src="assets/media/wexiodisk/wexiodisk-range-picture-wd6s-7s-8s-12s-01.webp" width="1600" height="1200" alt="" loading="lazy"></div>
+          <h3>Wexiodisk</h3>
+          <p>Product Visualization, 3D animation, Motion Graphics, CAD to 3D, Rigging &amp; Technical 3D</p>
+        </a>
+        <a class="card" href="case/intermercato.html">
+          <div class="thumb"><img src="assets/media/intermercato/intermercato-gripare-hero-02.webp" width="1600" height="954" alt="" loading="lazy"></div>
+          <h3>Intermercato</h3>
+          <p>Product Visualization, 3D animation, Motion Graphics, CAD to 3D, Rigging &amp; Technical 3D</p>
+        </a>
+        <a class="card" href="case/tetrapak.html">
+          <div class="thumb"><img src="assets/media/tetrapak/film.webp" width="1280" height="720" alt="" loading="lazy"></div>
+          <h3>TetraPak</h3>
+          <p>Product Visualization, 3D animation, CAD to 3D, Rigging &amp; Technical 3D</p>
+        </a>
+        <a class="card" href="case/solhaga.html">
+          <div class="thumb"><img src="assets/media/solhaga/solhaga-ginkgo7-02.webp" width="1600" height="1200" alt="" loading="lazy"></div>
+          <h3>Solhaga</h3>
+          <p>Product Visualization, Motion Graphics</p>
+        </a>
+        <a class="card" href="case/mpbolagen.html">
+          <div class="thumb"><img src="assets/media/mpbolagen/loft-stillbilder-flyer02.webp" width="1600" height="1200" alt="" loading="lazy"></div>
+          <h3>MP Bolagen</h3>
+          <p>Product Visualization, 3D animation, CAD to 3D, Rigging &amp; Technical 3D</p>
+        </a>
+        <a class="card" href="case/hildingottosson.html">
+          <div class="thumb"><img src="assets/media/hildingottosson/hildinghttosson-logoanimation-01.webp" width="1600" height="900" alt="" loading="lazy" data-preview="assets/media/hildingottosson/hildinghttosson-logoanimation-01-preview.mp4"></div>
+          <h3>Hilding Ottosson</h3>
+          <p>Motion Graphics</p>
+        </a>
+        <a class="card" href="case/osterlin.html">
+          <div class="thumb"><img src="assets/media/osterlin/film.webp" width="1280" height="720" alt="" loading="lazy"></div>
+          <h3>Österlin</h3>
+          <p>3D animation, Rigging &amp; Technical 3D</p>
+        </a>
+      </div>
+      <div class="more-row"><button class="more" id="more" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <p class="sr" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="reveal">Get in touch</h2>
+      <a class="reach reveal" href="mailto:johan@ekhagen.org"><small>Email</small><span>johan@ekhagen.org</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a class="reach reveal" href="https://www.linkedin.com/in/johanbilling" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/johanbilling</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

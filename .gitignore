@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+
+# Original, behövs bara lokalt när bilder ska konverteras
+work/
+images/
+
+# Filer som Windows skapar
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
