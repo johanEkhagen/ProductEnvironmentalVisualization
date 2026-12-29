@@ -1,4 +1,5 @@
 """Visar hemsidan på en lokal webbadress så att YouTube-filmerna fungerar. Startas via start-site.bat."""
+import shutil
 import sys
 import webbrowser
 from functools import partial
@@ -10,6 +11,9 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")  # ändringar syns direkt vid omladdning
         super().end_headers()
+
+    def copyfile(self, source, outputfile):
+        shutil.copyfileobj(source, outputfile, 16384)  # större bitar kan fastna i Windows, då saknas bilder
 
     def log_message(self, *args):
         pass

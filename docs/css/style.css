@@ -1,4 +1,4 @@
-@font-face{font-family:"Familjen Grotesk";src:url(../assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(../assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:block}
 :root{
   color-scheme:light;
   --paper:#eeeeee;--mist:#eef1f4;--ink:#15181d;--soft:#59616c;--rule:#d9dee4;
@@ -49,9 +49,9 @@ section[tabindex="-1"]:focus{outline:0}
 /* Work */
 .work{position:relative;background:var(--dark);color:var(--dark-ink);padding-block:clamp(72px,10vw,150px) clamp(72px,9vw,130px);color-scheme:dark}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(28px,4vw,52px) 0 clamp(24px,3vw,40px)}
-.filters button{padding:10px 18px;min-height:44px;border-radius:4px;background:var(--dark-2);color:var(--dark-ink);font-weight:500;transition:background .45s,color .45s}
+.filters button{padding:10px 18px;min-height:44px;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px #000;color:var(--dark-ink);font-weight:500;transition:background .45s,color .45s,box-shadow .45s}
 .filters button:hover{background:#343940}
-.filters button[aria-pressed=true]{background:var(--dark-ink);color:var(--dark)}
+.filters button[aria-pressed=true]{background:var(--dark-ink);box-shadow:inset 0 0 0 1px var(--dark-ink);color:var(--dark)}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .card{grid-column:span 2;color:inherit;text-decoration:none;display:block}
 .card.wide{grid-column:span 3}

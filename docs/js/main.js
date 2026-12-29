@@ -80,11 +80,12 @@ finishLayout();
       });
       return { node, categories: node.querySelector('p').textContent.split(',').map(s => s.trim()) };
     });
-    const names = [...new Set(['Product Visualization', '3D animation', 'Motion Graphics', 'CAD to 3D', 'Rigging & Technical 3D', ...cards.flatMap(c => c.categories)])];
+    const names = [...new Set(['Product Visualization', '3D Animation', 'Motion Graphics', 'CAD to 3D', 'Rigging & Technical 3D', ...cards.flatMap(c => c.categories)])];
 
     // Valen sparas så att de finns kvar när man kommer tillbaka från ett case
     let filter = '', expanded = false;
     try { ({ filter, expanded } = JSON.parse(sessionStorage.work)); } catch { /* första besöket */ }
+    if (!names.includes(filter)) filter = ''; // sparat val vars kategori har bytt namn
 
     // Rader om två eller tre kort så att rutnätet alltid går jämnt ut
     function rowsFor(n) {
