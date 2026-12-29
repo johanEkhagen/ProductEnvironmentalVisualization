@@ -2,15 +2,16 @@
 // Ordningen här styr "Next project". Ett nytt projekt läggs till med en ny rad: ['filnamn i case/', 'Namn']
 const PROJECTS = [
   ['fagerhult', 'Fagerhult'],
-  ['easylaser', 'Easy-Laser'],
-  ['wexiodisk', 'Wexiodisk'],
   ['intermercato', 'Intermercato'],
-  ['tetrapak-rigging', 'Tetra Pak Advanced Rigging'],
-  ['tetrapak-cad-to-3d', 'Tetra Pak CAD to 3D'],
   ['solhaga', 'Solhaga'],
   ['mpbolagen', 'MP Bolagen'],
-  ['hildingottosson', 'Hilding Ottosson'],
+  ['boklok', 'BoKlok'],
+  ['wexiodisk', 'Wexiodisk'],
   ['osterlin', 'Österlin'],
+  ['easylaser', 'Easy-Laser'],
+  ['tetrapak-rigging', 'Tetra Pak Advanced Rigging'],
+  ['tetrapak-cad-to-3d', 'Tetra Pak CAD to 3D'],
+  ['hildingottosson', 'Hilding Ottosson'],
 ];
 
 (() => {

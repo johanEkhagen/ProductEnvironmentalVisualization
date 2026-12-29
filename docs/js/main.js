@@ -80,7 +80,7 @@ finishLayout();
       });
       return { node, categories: node.querySelector('p').textContent.split(',').map(s => s.trim()) };
     });
-    const names = [...new Set(['Product Visualization', '3D Animation', 'Motion Graphics', 'CAD to 3D', 'Rigging & Technical 3D', ...cards.flatMap(c => c.categories)])];
+    const names = [...new Set(['Product Visualization', '3D Animation', 'Motion Graphics', 'CAD to 3D', 'Rigging', ...cards.flatMap(c => c.categories)])];
 
     // Valen sparas så att de finns kvar när man kommer tillbaka från ett case
     let filter = '', expanded = false;

@@ -1,9 +1,10 @@
 @font-face{font-family:"Familjen Grotesk";src:url(../assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:block}
 :root{
   color-scheme:light;
-  --paper:#eeeeee;--mist:#eef1f4;--ink:#15181d;--soft:#59616c;--rule:#d9dee4;
+  --light:#e2e6ea; /* den ljusgrå färgen: bakgrund upptill och nedtill på startsidan, text och knappar på mörkt */
+  --paper:var(--light);--mist:var(--light);--ink:#15181d;--soft:#4c535d;--rule:#b3bac3;
   --blue:#3148ac;
-  --dark:#202327;--dark-2:#1f2226;--dark-ink:#f3f5f7;--dark-soft:#a3abb5;
+  --dark:#202327;--dark-2:#1f2226;--dark-ink:var(--light);--dark-soft:#b0b7c0;
   --gutter:max(clamp(18px,4.5vw,72px),env(safe-area-inset-left),env(safe-area-inset-right));
   --ease:cubic-bezier(.2,.75,.2,1);
 }
@@ -36,20 +37,20 @@ section[tabindex="-1"]:focus{outline:0}
 .top nav a:hover,.foot a:hover{background-size:100% 2px}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,27vw,420px);gap:clamp(28px,4vw,72px);align-items:center;max-width:1500px;margin:auto;padding:clamp(40px,7vh,88px) var(--gutter) clamp(56px,10vh,120px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,22vw,340px);gap:clamp(28px,4vw,72px);align-items:center;max-width:1500px;margin:auto;padding:clamp(40px,7vh,88px) var(--gutter) clamp(56px,10vh,120px)}
 .hero h1{font-size:clamp(48px,11.2vw,164px);white-space:nowrap}
 .role{font-size:clamp(20px,2.3vw,35px);line-height:1.25;margin-top:20px;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:14px 22px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;transition:background .45s}
 .btn:hover{background:var(--ink)}
 .btn svg{animation:nudge 1.2s var(--ease) infinite}
-.portrait{border:1px solid var(--dark);overflow:hidden;aspect-ratio:4/5;border-radius:4px}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:92% 30%;transition:scale .9s var(--ease)}
+.portrait{overflow:hidden;aspect-ratio:4/5;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:92% 30%;transition:scale .9s var(--ease);saturate:0.8;filter:brightness(0.9)}
 .portrait:hover img{scale:1.05}
 
 /* Work */
 .work{position:relative;background:var(--dark);color:var(--dark-ink);padding-block:clamp(72px,10vw,150px) clamp(72px,9vw,130px);color-scheme:dark}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(28px,4vw,52px) 0 clamp(24px,3vw,40px)}
-.filters button{padding:10px 18px;min-height:44px;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px #0004;color:var(--dark-ink);font-weight:500;transition:background .45s,color .45s,box-shadow .45s}
+.filters button{padding:10px 18px;min-height:44px;border-radius:4px;background:transparent;color:var(--dark-ink);font-weight:500;transition:background .45s,color .45s,box-shadow .45s}
 .filters button:hover{background:#343940}
 .filters button[aria-pressed=true]{background:var(--dark-ink);box-shadow:inset 0 0 0 1px var(--dark-ink);color:var(--dark)}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
@@ -61,6 +62,13 @@ section[tabindex="-1"]:focus{outline:0}
 .thumb video{opacity:0;transition:opacity .5s,scale .9s var(--ease)}
 .thumb video.on{opacity:1}
 .card:hover .thumb :is(img,video){scale:1.07}
+/* Dämpade kort, originalbilden när muspekaren är över. saturate = färg (0 svartvitt), brightness = ljus (0 svart), 1 = originalet. Gäller inte pekskärmar. */
+@media (hover:hover){
+  .thumb{filter:saturate(.75) brightness(.92);transition:filter .6s var(--ease)}
+  .card:is(:hover,:focus-visible) .thumb{filter:saturate(1) brightness(1)}
+  .card :is(h3,p){transition:color .6s var(--ease)}
+  .card:is(:hover,:focus-visible) :is(h3,p){color:#fff}
+}
 .card h3{display:flex;justify-content:space-between;align-items:center;font-size:clamp(21px,1.9vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin-top:14px}
 .card h3 svg{width:.9em;height:.9em;opacity:0;translate:-10px 10px;transition:.45s var(--ease)}
 .card:is(:hover,:focus-visible) h3 svg{opacity:1;translate:0}
@@ -101,7 +109,7 @@ section[tabindex="-1"]:focus{outline:0}
 .tile{position:relative;display:block;padding:0;overflow:hidden;background:var(--mist);border-radius:4px;cursor:pointer}
 .tile.cutout{background:linear-gradient(160deg,#eaedf0,#b4b8bd)}
 .tile :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
-.tile:hover :is(img,video){scale:1.05}
+.tile:not(:has(.play)):hover img{scale:1.05} /* bara stillbilder, inte filmer */
 .play{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);font-weight:600;padding:10px 18px 10px 14px;border-radius:4px;transition:background .45s,color .45s}
 .play svg{fill:currentColor;stroke:none}
 .tile:hover .play{background:var(--blue);color:#fff}
@@ -156,7 +164,7 @@ section[tabindex="-1"]:focus{outline:0}
   .hero h1{font-size:min(17vw,140px)}
   .role{font-size:min(4.9vw,36px);margin-top:14px}
   .btn{margin-top:24px}
-  .portrait{width:min(62vw,340px)}
+  .portrait{width:min(62vw,240px)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card,.card.wide{grid-column:span 1}
   .card.full{grid-column:1/-1}
