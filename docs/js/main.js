@@ -275,14 +275,12 @@ finishLayout();
       }
       stage.replaceChildren(item);
 
-      const film = item.querySelector('iframe, video'), full = $('.lb-full');
-      // iPhone saknar helskärm för inbäddade spelare, där används YouTubes egen knapp
+      const film = item.querySelector('video'), full = $('.lb-full');
+      // Bara för egna filmer, YouTubes spelare har en egen helskärmsknapp
       const enter = film && (document.fullscreenEnabled && film.requestFullscreen || film.webkitEnterFullscreen);
       full.hidden = !enter;
       full.onclick = () => enter.call(film);
-      const cap = $('.lb-caption');
-      cap.replaceChildren(m.caption);
-      if (m.type === 'youtube') cap.append(m.caption ? ' ' : '', el('a', { href: `https://youtu.be/${m.id}`, target: '_blank', rel: 'noopener', textContent: 'Watch on YouTube' }));
+      $('.lb-caption').textContent = m.caption;
       $('.lb-count').textContent = `${i + 1} / ${n}`;
       $('.lb-prev').hidden = $('.lb-next').hidden = n < 2;
       for (const j of [i + 1, i - 1]) { // ladda grannarna i förväg

@@ -24,20 +24,23 @@ def fresh(src, *outs):
     return all(o.exists() and o.stat().st_mtime >= src.stat().st_mtime for o in outs)
 
 
-def image(src, dest):
+def image(src, dest, large=True):
     """dest.webp (1600 px) till sidan och dest-large.webp (2800 px) till lightboxen."""
     im = ImageOps.exif_transpose(Image.open(src))
     icc = im.info.pop("icc_profile", None)
-    im = im.convert("RGBA" if "A" in im.getbands() or "transparency" in im.info else "RGB")
-    if icc:
+    if im.mode not in ("RGB", "RGBA", "CMYK"):
+        im = im.convert("RGBA" if "A" in im.getbands() or "transparency" in im.info else "RGB")
+    if icc:  # räkna om till webbfärger (sRGB) med bildens egen färgprofil, även för CMYK
         try:
-            im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)),
-                                           ImageCms.createProfile("sRGB"), outputMode=im.mode)
+            im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"),
+                                           outputMode="RGBA" if im.mode == "RGBA" else "RGB")
         except ImageCms.PyCMSError:
             pass
         im.info.pop("icc_profile", None)
+    if im.mode == "CMYK":
+        im = im.convert("RGB")
     size = None
-    for suffix, width in ((".webp", 1600), ("-large.webp", 2800)):
+    for suffix, width in ((".webp", 1600), ("-large.webp", 2800))[:2 if large else 1]:
         w = min(width, im.width)
         small = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         small.save(dest.with_name(dest.name + suffix), quality=82, method=4)
@@ -66,7 +69,7 @@ def video(src, dest):
             r = ffmpeg(*args, tmp / name)
             if r.returncode or not (tmp / name).exists():
                 raise RuntimeError(f"{src.name}: {r.stderr[-600:]}")
-        size, _ = image(tmp / "poster.png", dest)
+        size, _ = image(tmp / "poster.png", dest, large=False)
         dest.with_name(dest.name + "-preview.mp4").write_bytes((tmp / "preview.mp4").read_bytes())
         dest.with_name(dest.name + ".mp4").write_bytes((tmp / "full.mp4").read_bytes())
     return size
@@ -78,13 +81,15 @@ def convert(src, folder):
     dest = folder / stem
     path = f"../{folder.relative_to(SITE).as_posix()}/{stem}"
     film = src.suffix.lower() in VIDEOS
-    if fresh(src, *(folder / (stem + s) for s in ([".webp", "-large.webp"] + ([".mp4", "-preview.mp4"] if film else [])))):
+    large = not film and folder != OUT  # porträttet och filmernas stillbilder visas aldrig i stort format
+    outs = [".webp"] + (["-large.webp"] if large else []) + ([".mp4", "-preview.mp4"] if film else [])
+    if fresh(src, *(folder / (stem + s) for s in outs)):
         return None
     folder.mkdir(parents=True, exist_ok=True)
     if film:
         (w, h), cut, href, extra = video(src, dest), False, f"{path}.mp4", f' data-preview="{path}-preview.mp4"'
     else:
-        ((w, h), cut), href, extra = image(src, dest), f"{path}-large.webp", ""
+        ((w, h), cut), href, extra = image(src, dest, large), f"{path}-large.webp", ""
     return (f'    <a href="{href}"{" class=\"cutout\"" if cut else ""}>\n'
             f'      <img src="{path}.webp" width="{w}" height="{h}" alt="" loading="lazy"{extra}>\n    </a>')
 
@@ -110,7 +115,11 @@ def main():
         if html:
             new += 1
             if page:
-                print(f"\n{name} - klistra in i docs/case/{page}.html, inuti <div class=\"gallery\">:\n{html}")
+                # sidor som redan visar bilder från mappen, annars en sida med mappens namn
+                hits = [f"docs/case/{f.name}" for f in sorted((SITE / "case").glob("*.html"))
+                        if f"media/{page}/" in f.read_text("utf-8")]
+                pages = " eller ".join(hits) or f"docs/case/{page}.html"
+                print(f"\n{name} - klistra in i {pages}, inuti <div class=\"gallery\">:\n{html}")
     print(f"\nKlart. {new} nya eller ändrade filer, {len(jobs) - new} oförändrade." if not failed else "\nNågra filer misslyckades, se ovan.")
     return 1 if failed else 0
 

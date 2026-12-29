@@ -98,8 +98,7 @@ section[tabindex="-1"]:focus{outline:0}
 .tags{color:var(--soft);font-size:clamp(17px,1.4vw,20px);margin-bottom:clamp(28px,4vw,56px);max-width:60ch}
 .gallery{display:grid;gap:clamp(8px,1vw,16px)}
 .row{display:flex;gap:clamp(8px,1vw,16px)}
-.tile{position:relative;display:block;padding:0;overflow:hidden;background:var(--mist);border-radius:4px;cursor:zoom-in}
-.tile:has(.play){cursor:pointer}
+.tile{position:relative;display:block;padding:0;overflow:hidden;background:var(--mist);border-radius:4px;cursor:pointer}
 .tile.cutout{background:linear-gradient(160deg,#eaedf0,#b4b8bd)}
 .tile :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
 .tile:hover :is(img,video){scale:1.05}
