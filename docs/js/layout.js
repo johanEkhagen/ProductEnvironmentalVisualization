@@ -10,7 +10,7 @@ const PROJECTS = [
   ['osterlin', 'Österlin'],
   ['easylaser', 'Easy-Laser'],
   ['tetrapak-rigging', 'Tetra Pak Advanced Rigging'],
-  ['tetrapak-cad-to-3d', 'Tetra Pak CAD to 3D'],
+  ['tetrapak-cad-to-mesh', 'Tetra Pak CAD to Mesh'],
   ['hildingottosson', 'Hilding Ottosson'],
 ];
 

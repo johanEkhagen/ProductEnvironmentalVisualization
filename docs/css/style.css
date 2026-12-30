@@ -64,7 +64,7 @@ section[tabindex="-1"]:focus{outline:0}
 .card:hover .thumb :is(img,video){scale:1.07}
 /* Dämpade kort, originalbilden när muspekaren är över. saturate = färg (0 svartvitt), brightness = ljus (0 svart), 1 = originalet. Gäller inte pekskärmar. */
 @media (hover:hover){
-  .thumb{filter:saturate(.75) brightness(.92);transition:filter .6s var(--ease)}
+  .thumb{filter:saturate(0.5) brightness(.90);transition:filter .6s var(--ease)}
   .card:is(:hover,:focus-visible) .thumb{filter:saturate(1) brightness(1)}
   .card :is(h3,p){transition:color .6s var(--ease)}
   .card:is(:hover,:focus-visible) :is(h3,p){color:#fff}
