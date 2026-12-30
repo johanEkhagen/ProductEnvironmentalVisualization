@@ -33,7 +33,7 @@ Första gången installeras två verktyg i `.venv` (kräver Python och internet)
 
 ## Nytt projekt
 
-1. Kopiera en fil i `docs/case/` och byt innehåll.
+1. Kopiera en fil i `docs/case/` och byt innehåll. Sidans bakgrundsfärg är `--dark` på raden `<body ...>`.
 2. Kopiera ett kort (`<a class="card">`) i `docs/index.html`. Kategorierna i kortet styr filterknapparna.
 3. Lägg till projektet i listan överst i `docs/js/layout.js`.
 4. Lägg en förhandsbild (JPG, 1200 x 630) i `docs/assets/share/` och ändra raderna med `og:` högst upp i projektets sida. Bilden visas när någon delar länken, t.ex. på LinkedIn.

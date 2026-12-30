@@ -107,7 +107,7 @@ finishLayout();
       });
       more.hidden = !!filter || cards.length <= FIRST;
       more.setAttribute('aria-expanded', expanded);
-      more.firstElementChild.textContent = expanded ? 'Show less' : `Show all work`;
+      more.firstElementChild.textContent = expanded ? 'Show less' : `Show more`;
       for (const b of filters.children) b.setAttribute('aria-pressed', b.value === filter);
       return show;
     }
