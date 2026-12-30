@@ -1,4 +1,4 @@
-# Johan Billing – portfolio
+# Johan Billing – Product image and animation portfolio
 
 Statisk sida utan ramverk. Webbplatsen ligger i `docs/`, som publiceras med GitHub Pages. Övriga filer är verktyg. Redigera en HTML-fil, spara och ladda om sidan.
 
